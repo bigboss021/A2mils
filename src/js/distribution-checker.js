@@ -391,7 +391,7 @@ export function initDistributionChecker() {
               <line x1="3" y1="6" x2="21" y2="6"></line>
               <path d="M16 10a4 4 0 0 1-8 0"></path>
             </svg>
-            Pesan / Kirim ke Kec. ${item.name}
+            Pesan ke Kec. ${escapeHtml(item.name)}
           </button>
           <a href="https://wa.me/6282115886482?text=${encodeURIComponent(
             `Halo Sales A2mils, saya ingin order/tanya kemitraan untuk pengiriman wilayah Kecamatan ${item.name}, Kabupaten Indramayu.`
