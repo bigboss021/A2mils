@@ -50,7 +50,7 @@ jobs:
           VPS_HOST: ${{ secrets.VPS_HOST }}
           VPS_USER: ${{ secrets.VPS_USER }}
         run: |
-          scp /tmp/a2mils-site.tar.gz "$VPS_USER@$VPS_HOST:/home/$VPS_USER/a2mils-site.tar.gz"
+          scp /tmp/a2mils-site.tar.gz "$VPS_USER@$VPS_HOST:a2mils-site.tar.gz"
 
       - name: Publish website
         env:
