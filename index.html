@@ -42,7 +42,10 @@
         <img src="./assets/images/logo-a2mils.png" alt="A²mils Logo" class="nav-logo" id="main-nav-logo">
       </a>
 
-      <nav>
+      <!-- Mobile Menu Backdrop Overlay -->
+      <div class="mobile-menu-backdrop" id="mobile-menu-backdrop"></div>
+
+      <nav class="nav-menu" id="nav-menu">
         <ul class="nav-links" id="nav-links-list">
           <li><a href="#beranda" class="nav-link active">Beranda</a></li>
           <li><a href="#tentang" class="nav-link">Tentang Kami</a></li>
@@ -52,6 +55,18 @@
           <li><a href="#kalkulator" class="nav-link">Kalkulator Hidrasi</a></li>
           <li><a href="#sertifikasi" class="nav-link">Legalitas & Kualitas</a></li>
           <li><a href="#kemitraan" class="nav-link">Kemitraan & Kontak</a></li>
+          <!-- Mobile Drawer Action CTA -->
+          <li class="mobile-drawer-cta">
+            <a href="#kemitraan" class="btn-primary mobile-cta-link" id="mobile-drawer-order-btn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <path d="M16 10a4 4 0 0 1-8 0"></path>
+              </svg>
+              Hubungi Sales / Pesan
+            </a>
+          </li>
         </ul>
       </nav>
 
@@ -77,8 +92,12 @@
           Hubungi Sales
         </a>
 
-        <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Buka Menu Navigasi">
-          ☰
+        <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Buka Menu Navigasi" aria-expanded="false">
+          <span class="hamburger-box">
+            <span class="hamburger-line line-1"></span>
+            <span class="hamburger-line line-2"></span>
+            <span class="hamburger-line line-3"></span>
+          </span>
         </button>
       </div>
     </div>
@@ -968,7 +987,7 @@
               </select>
             </div>
 
-            <div style="display: grid; grid-template-columns: 1.5fr 1fr; gap: 1rem;">
+            <div class="form-row-duo">
               <div class="form-input-group">
                 <label class="form-label" for="order-product-select">Varian Produk</label>
                 <select id="order-product-select" class="form-control">
@@ -1162,12 +1181,12 @@
   <div class="modal-overlay" id="product-modal">
     <div class="modal-box">
       <button class="modal-close-btn" id="modal-close-btn" aria-label="Tutup Detail Produk">✕</button>
-      <div style="display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 2rem; align-items: center;">
-        <div
+      <div class="modal-body-grid">
+        <div class="modal-img-col"
           style="display: flex; justify-content: center; align-items: center; background: var(--bg-surface-elevated); padding: 1.5rem; border-radius: var(--radius-lg); border: 1px solid var(--border-subtle);">
           <img id="modal-img" src="" alt="" style="max-height: 260px; width: auto; object-fit: contain;">
         </div>
-        <div>
+        <div class="modal-details-col">
           <span class="section-tag" style="margin-bottom: 0.5rem;" id="modal-tagline">Tagline</span>
           <h3 id="modal-title" style="font-size: 1.6rem; font-weight: 800; margin-bottom: 0.5rem;">Product Name</h3>
           <p id="modal-desc"

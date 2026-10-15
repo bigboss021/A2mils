@@ -88,6 +88,8 @@ function initNavbar() {
   const navbar = document.getElementById('main-navbar');
   const mobileToggle = document.getElementById('mobile-menu-btn');
   const navLinksList = document.getElementById('nav-links-list');
+  const navMenu = document.getElementById('nav-menu');
+  const backdrop = document.getElementById('mobile-menu-backdrop');
 
   window.addEventListener('scroll', () => {
     if (window.scrollY > 30) {
@@ -97,20 +99,54 @@ function initNavbar() {
     }
   });
 
-  if (mobileToggle && navLinksList) {
+  function closeMobileMenu() {
+    if (navLinksList) navLinksList.classList.remove('open');
+    if (navMenu) navMenu.classList.remove('open');
+    if (mobileToggle) {
+      mobileToggle.classList.remove('active');
+      mobileToggle.setAttribute('aria-expanded', 'false');
+    }
+    if (backdrop) backdrop.classList.remove('active');
+    document.body.classList.remove('menu-locked');
+  }
+
+  function openMobileMenu() {
+    if (navLinksList) navLinksList.classList.add('open');
+    if (navMenu) navMenu.classList.add('open');
+    if (mobileToggle) {
+      mobileToggle.classList.add('active');
+      mobileToggle.setAttribute('aria-expanded', 'true');
+    }
+    if (backdrop) backdrop.classList.add('active');
+    document.body.classList.add('menu-locked');
+  }
+
+  if (mobileToggle) {
     mobileToggle.addEventListener('click', () => {
-      navLinksList.classList.toggle('open');
-      const isOpen = navLinksList.classList.contains('open');
-      mobileToggle.innerHTML = isOpen ? '✕' : '☰';
+      const isOpen = navLinksList && navLinksList.classList.contains('open');
+      if (isOpen) {
+        closeMobileMenu();
+      } else {
+        openMobileMenu();
+      }
     });
 
-    const links = navLinksList.querySelectorAll('.nav-link');
-    links.forEach((link) => {
-      link.addEventListener('click', () => {
-        navLinksList.classList.remove('open');
-        if (mobileToggle) mobileToggle.innerHTML = '☰';
-      });
+    if (backdrop) {
+      backdrop.addEventListener('click', closeMobileMenu);
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeMobileMenu();
     });
+
+    if (navLinksList) {
+      const clickableLinks = navLinksList.querySelectorAll('.nav-link, .mobile-cta-link');
+      clickableLinks.forEach((link) => {
+        link.addEventListener('click', () => {
+          closeMobileMenu();
+        });
+      });
+    }
   }
 }
 

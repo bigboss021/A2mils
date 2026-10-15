@@ -23,6 +23,16 @@ export function initWaterCanvas() {
     mouse.y = e.clientY - rect.top;
   });
 
+  const handleTouch = (e) => {
+    if (e.touches && e.touches[0]) {
+      const rect = canvas.getBoundingClientRect();
+      mouse.x = e.touches[0].clientX - rect.left;
+      mouse.y = e.touches[0].clientY - rect.top;
+    }
+  };
+  window.addEventListener('touchmove', handleTouch, { passive: true });
+  window.addEventListener('touchstart', handleTouch, { passive: true });
+
   class Bubble {
     constructor() {
       this.reset(true);
